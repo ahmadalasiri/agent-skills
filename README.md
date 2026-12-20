@@ -39,7 +39,34 @@ Requirements:
 - Bitbucket Cloud: an [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens) with Bitbucket scopes (read repositories; read and write pull requests), in `BITBUCKET_EMAIL` and `BITBUCKET_API_TOKEN`.
 - `git`, `jq` and `curl`.
 
+The same requirements apply to `pr` and `babysit`.
+
 By default it asks before publishing anything. If you want clean PRs (nothing above P3) published and approved without asking, say so in your request or in your agent's standing instructions.
+
+### pr
+
+Takes a ticket (GitHub issue, Linear, Jira, or a description in chat) to a finished pull request.
+
+- Asks about anything unclear before writing code, then works in its own git worktree so your checkout is untouched.
+- Reproduces bugs first, builds the smallest change, runs the real app and captures before/after evidence.
+- Runs the repo's checks, opens the PR as a draft with a merge-risk rating and a full description, and links it on the ticket.
+- Reviews its own PR with fresh reviewers (standards and spec, then bugs) for up to three rounds before marking it ready.
+
+```
+Implement https://github.com/owner/repo/issues/42
+Build PROJ-123 as a PR
+```
+
+### babysit
+
+Takes an open PR to the finish line: fixes failed checks, answers and resolves review comments (people and bots like Greptile or CodeRabbit), resolves conflicts, and reviews its own fixes. It merges only if the repo's docs set up an auto-merge policy that covers the PR; otherwise it leaves the merge to you. It waits using your agent's PR events or scheduled wake-ups when available, and otherwise waits in the session for a bounded time.
+
+```
+Babysit PR 57
+Take care of this branch's PR
+```
+
+`pr` hands its PR to `babysit` when both are installed.
 
 ## License
 
